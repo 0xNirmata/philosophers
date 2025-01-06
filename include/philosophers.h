@@ -11,6 +11,8 @@
 # define RESET          "\033[0m"
 
 # include <stdio.h>
+# include <sys/time.h>
+# include <unistd.h>
 
 /* Main logic */
 int	philosophers(void);

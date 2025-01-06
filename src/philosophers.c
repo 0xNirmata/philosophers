@@ -2,6 +2,6 @@
 
 int	philosophers(void)
 {
-	printf(CYAN"Test"RESET);
+	printf(CYAN"Test\n"RESET);
 	return (0);
 }
