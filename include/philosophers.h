@@ -14,6 +14,20 @@
 # include <sys/time.h>
 # include <unistd.h>
 
+typedef struct s_philosopher
+{
+	int	eating_time;
+	int	sleeping_time;
+	int	thinking_time;
+}	t_philosopher;
+
+typedef struct s_coordinator
+{
+	int				nb_philosopher;
+	int				global_eating_time;
+	t_philosopher	*list;	
+}	t_coordinator;
+
 /* Main logic */
 int	philosophers(void);
 
