@@ -1,6 +1,6 @@
 #include "philosophers.h"
 
-void	print_error(int cerror)
+static void	print_error(int cerror)
 {
 	printf("%sError%s: ", RED, RESET);
 	if (cerror == 1)
@@ -14,21 +14,24 @@ void	print_error(int cerror)
 
 int	main(int ac, char **av)
 {
-	int			ret;
-	t_program	prog;
-	t_philo		tab[200];
+	int				ret;
+	t_program		prog;
+	t_philo			philos[200];
+	pthread_mutex_t	forks[200];
 
 	if (ac < 5 || ac > 6)
 	{
 		printf("%sUsages:%s\n%s %s", RED, RESET, av[0], USAGE);
 		return (1);
 	}
-	ret = global_init(&prog, tab, av);
+	ret = global_init(&prog, philos, forks, av);
 	if (ret != 0)
 	{
 		print_error(ret);
 		return (ret);
 	}
+/*	dinner(&prog); */
+	clean(&prog);
 	return (0);
 }
 
