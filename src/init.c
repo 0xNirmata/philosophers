@@ -90,7 +90,7 @@ int	global_init(t_program *prog, t_philo *tab, \
 		return (ret);
 	while (++i < tab[0].num_of_philos)
 	{
-		pthread_mutex_init(fork[i], NULL),
+		pthread_mutex_init(&forks[i], NULL);
 	}
 	return (0);
 }
