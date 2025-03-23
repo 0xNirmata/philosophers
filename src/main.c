@@ -1,17 +1,5 @@
 #include "philosophers.h"
 
-static void	print_error(int cerror)
-{
-	printf("%sError%s: ", RED, RESET);
-	if (cerror == 1)
-		printf("%s", NUM_ERROR);
-	else if (cerror == 2)
-		printf("%s", PHILO_ERROR);
-	else if (cerror == 3)
-		printf("%s", ENTRIES_ERROR);
-	printf("\n");
-}
-
 int	main(int ac, char **av)
 {
 	int				ret;

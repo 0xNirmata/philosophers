@@ -36,7 +36,7 @@ static void	init_main_args(t_philo *tab, char **entries, int i, int nphilo)
 		tab[i].num_times_to_eat = -1;
 }
 
-static int	init_philos(t_program *prog, t_philo *tab, char **entries)
+static void	init_philos(t_program *prog, t_philo *tab, char **entries)
 {
 	int	i;
 	int	nphilo;
@@ -56,7 +56,6 @@ static int	init_philos(t_program *prog, t_philo *tab, char **entries)
 		tab[i].dead_lock = &prog->dead_lock;
 		tab[i].meal_lock = &prog->meal_lock;
 	}
-	return (0);
 }
 
 static int	init_prog(t_program *prog, t_philo *tab)
@@ -78,19 +77,20 @@ int	global_init(t_program *prog, t_philo *tab, \
 	int	ret;
 	int	i;
 
-	ret = check_entries(entries);
 	i = -1;
+	ret = check_entries(entries);
 	if (ret != 0)
 		return (ret);
 	ret = init_prog(prog, tab);
 	if (ret != 0)
 		return (ret);
-	ret = init_philos(prog, tab, entries);
-	if (ret != 0)
-		return (ret);
+	init_philos(prog, tab, entries);
 	while (++i < tab[0].num_of_philos)
 	{
 		pthread_mutex_init(&forks[i], NULL);
 	}
+	ret = init_threads(prog);
+	if (ret != 0)
+		return (ret);
 	return (0);
 }

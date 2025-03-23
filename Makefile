@@ -16,11 +16,12 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC_UTILS = ft_atoi.c init.c utils.c
-SRC = main.c $(SRC_UTILS)
-OBJ = $(SRC:.c=.o)
-SRC := $(addprefix $(SRCDIR)/, $(SRC))
-OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
+SRC_INIT	=	init/init.c init/init_utils.c
+SRC_UTILS	=	ft_atoi.c gutils.c
+SRC 		=	main.c $(SRC_UTILS) $(SRC_INIT)
+OBJ			=	$(SRC:.c=.o)
+SRC			:=	$(addprefix $(SRCDIR)/, $(SRC))
+OBJ			:=	$(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
 
 # Libraries and Linker Flags
 LDFLAGS = 

@@ -17,6 +17,7 @@
 # include <pthread.h>
 
 # define MTX_ERROR		"mutex init as failed"
+# define THREAD_ERROR	"thread init as failed"
 # define ENTRIES_ERROR	"entries must be greater than 0"
 # define NUM_ERROR		"only numbers are accepted as input."
 # define PHILO_ERROR	"number of philos must be contained between 1 and 200"
@@ -58,9 +59,11 @@ typedef struct s_program
 /* Init */
 int		global_init(t_program *prog, t_philo *tab, \
 					pthread_mutex_t *forks, char **entries);
+int		init_threads(t_program *prog);
 
 /* Utils */
-int		ft_atoi(const char *nptr);
 void	clean(t_program *prog);
+void	print_error(int cerror);
+int		ft_atoi(const char *nptr);
 
 #endif
