@@ -65,5 +65,6 @@ int		init_threads(t_program *prog);
 void	clean(t_program *prog);
 void	print_error(int cerror);
 int		ft_atoi(const char *nptr);
+void	print_philo_action(t_philo *philo, char *str, int time);
 
 #endif

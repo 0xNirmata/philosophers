@@ -2,9 +2,11 @@
 
 void	*routine(void *s)
 {
-	(void)s;
-	printf("test");
-	return (s);
+	t_philo	*tmp;
+
+	tmp = (t_philo *)s;
+	print_philo_action(tmp, " is eating.", 10000);
+	return (tmp);
 }
 
 int	init_threads(t_program *prog)
@@ -15,10 +17,10 @@ int	init_threads(t_program *prog)
 	while (i < prog->philos[0].num_of_philos)
 	{
 		if (pthread_create(&prog->philos[i].thread, NULL, \
-						&routine, NULL))
+						&routine, (void *)&prog->philos[i]))
 			return (5);
+		pthread_join(prog->philos[i].thread, NULL);
 		i++;
 	}
-	printf("%d\n", i);
 	return (0);
 }

@@ -1,5 +1,11 @@
 #include "philosophers.h"
 
+void	print_philo_action(t_philo *philo, char *str, int time)
+{
+	printf("%d: %d %s\n", time, philo->id, str);
+	return ;
+}
+
 void	print_error(int cerror)
 {
 	char	*s;
