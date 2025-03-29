@@ -2,14 +2,16 @@
 
 size_t	get_philotime(void)
 {
-	int				start_sec;
-	int				start_usec;
+	static int		start_sec = 0;
+	static int		start_usec = 0;
 	struct timeval	tv;
 
 	gettimeofday(&tv, NULL);
-	start_sec = tv.tv_sec;
-	start_usec = tv.tv_usec;
-	printf("%d -> %d\n", start_sec, start_usec);
+	if (start_sec == 0 && start_usec == 0)
+	{
+		start_sec = tv.tv_sec;
+		start_usec = tv.tv_usec;
+	}
 	return (((tv.tv_sec - start_sec) * 1000) + \
-			((tv.tv_usec - start_usec) % 1000));
+			((tv.tv_usec - start_usec) / 1000));
 }

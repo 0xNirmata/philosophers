@@ -1,8 +1,8 @@
 #include "philosophers.h"
 
-void	print_philo_action(t_philo *philo, char *str, int time)
+void	print_philo_action(t_philo *philo, char *str, size_t time)
 {
-	printf("%d: %d %s\n", time, philo->id, str);
+	printf("%lu : %d %s\n", time, philo->id, str);
 	return ;
 }
 

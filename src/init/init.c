@@ -60,6 +60,8 @@ static void	init_philos(t_program *prog, t_philo *tab, char **entries)
 static int	init_prog(t_program *prog, t_philo *tab)
 {
 	prog->dead_flag = 0;
+	if (pthread_mutex_init(&prog->start_flag, NULL))
+		return (4);
 	if (pthread_mutex_init(&prog->dead_lock, NULL))
 		return (4);
 	if (pthread_mutex_init(&prog->meal_lock, NULL))
@@ -67,6 +69,7 @@ static int	init_prog(t_program *prog, t_philo *tab)
 	if (pthread_mutex_init(&prog->write_lock, NULL))
 		return (4);
 	prog->philos = tab;
+	pthread_mutex_lock(&prog->start_flag);
 	return (0);
 }
 
