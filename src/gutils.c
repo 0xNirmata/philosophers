@@ -10,6 +10,7 @@ void	print_error(int cerror)
 {
 	char	*s;
 
+	s = NULL;
 	printf("%sError%s: ", RED, RESET);
 	if (cerror == 1)
 		s = NUM_ERROR;

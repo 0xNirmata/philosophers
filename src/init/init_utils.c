@@ -5,7 +5,7 @@ void	*routine(void *s)
 	t_philo	*tmp;
 
 	tmp = (t_philo *)s;
-	print_philo_action(tmp, " is eating.", 10000);
+	print_philo_action(tmp, " is eating.", get_philotime() - get_philotime());
 	return (tmp);
 }
 

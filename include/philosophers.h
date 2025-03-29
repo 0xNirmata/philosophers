@@ -30,7 +30,6 @@ typedef struct s_philo
 {
 	pthread_t		thread;
 	int				id;
-	int				eating;
 	int				meals_eaten;
 	size_t			last_meal;
 	size_t			time_to_die;
@@ -50,16 +49,21 @@ typedef struct s_philo
 typedef struct s_program
 {
 	int				dead_flag;
+	t_mtx			start_flag;
 	t_mtx			dead_lock;
 	t_mtx			meal_lock;
 	t_mtx			write_lock;
 	t_philo			*philos;
+	t_mtx			*forks;
 }					t_program;
 
 /* Init */
 int		global_init(t_program *prog, t_philo *tab, \
 					pthread_mutex_t *forks, char **entries);
 int		init_threads(t_program *prog);
+
+/* Actions */
+size_t	get_philotime(void);
 
 /* Utils */
 void	clean(t_program *prog);

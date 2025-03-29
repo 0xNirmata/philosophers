@@ -5,7 +5,7 @@ int	main(int ac, char **av)
 	int				ret;
 	t_program		prog;
 	t_philo			philos[200];
-	pthread_mutex_t	forks[200];
+	t_mtx			forks[200];
 
 	if (ac < 5 || ac > 6)
 	{
@@ -18,20 +18,6 @@ int	main(int ac, char **av)
 		print_error(ret);
 		return (ret);
 	}
-/*	dinner(&prog); */
 	clean(&prog);
 	return (0);
 }
-
-/* 
-	int				start_sec, start_usec;
-	struct timeval	tv;
-
-	(void)av;
-	(void)ac;
-	gettimeofday(&tv, NULL);
-	start_sec = tv.tv_sec;
-	start_usec = tv.tv_usec;
-*/
-	
-// ((tv.tv_sec - start_sec) * 1000) + ((tv.tv_usec - start_usec) % 1000) -> time in milisecondes

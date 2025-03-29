@@ -46,11 +46,10 @@ static void	init_philos(t_program *prog, t_philo *tab, char **entries)
 	while (++i < nphilo)
 	{
 		tab[i].id = i;
-		tab[i].eating = 0;
 		tab[i].meals_eaten = 0;
 		tab[i].last_meal = 0;
 		init_main_args(tab, entries, i, nphilo);
-		tab[i].start_time = 0;
+		tab[i].start_time = get_philotime();
 		tab[i].dead = &prog->dead_flag;
 		tab[i].write_lock = &prog->write_lock;
 		tab[i].dead_lock = &prog->dead_lock;
@@ -89,6 +88,7 @@ int	global_init(t_program *prog, t_philo *tab, \
 	{
 		pthread_mutex_init(&forks[i], NULL);
 	}
+	prog->forks = forks;
 	ret = init_threads(prog);
 	if (ret != 0)
 		return (ret);
