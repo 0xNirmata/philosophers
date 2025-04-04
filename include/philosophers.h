@@ -12,9 +12,11 @@
 
 # include <stdio.h>
 # include <stdlib.h>
+# include <string.h>
 # include <unistd.h>
 # include <sys/time.h>
-# include <pthread.h>
+
+# include "philosophers_strct.h"
 
 # define MTX_ERROR		"mutex init as failed"
 # define THREAD_ERROR	"thread init as failed"
@@ -24,46 +26,15 @@
 # define USAGE			"<philo_number> <time_to_die> <time_to_eat> \
 <time_to_sleep> [time_each_philo_must_eat]\n"
 
-typedef pthread_mutex_t	t_mtx;
-
-typedef struct s_philo
-{
-	pthread_t		thread;
-	int				id;
-	int				meals_eaten;
-	size_t			last_meal;
-	size_t			time_to_die;
-	size_t			time_to_eat;
-	size_t			time_to_sleep;
-	size_t			start_time;
-	int				num_of_philos;
-	int				num_times_to_eat;
-	int				*dead;
-	t_mtx			*r_fork;
-	t_mtx			*l_fork;
-	t_mtx			*write_lock;
-	t_mtx			*dead_lock;
-	t_mtx			*meal_lock;
-}					t_philo;
-
-typedef struct s_program
-{
-	int				dead_flag;
-	t_mtx			start_flag;
-	t_mtx			dead_lock;
-	t_mtx			meal_lock;
-	t_mtx			write_lock;
-	t_philo			*philos;
-	t_mtx			*forks;
-}					t_program;
-
 /* Init */
-int		global_init(t_program *prog, t_philo *tab, \
-					pthread_mutex_t *forks, char **entries);
 int		init_threads(t_program *prog);
+void	assign_forks(t_philo *philos, t_mtx *forks);
+int		global_init(t_program *prog, t_philo *tab, \
+	pthread_mutex_t *forks, char **entries);
 
 /* Actions */
 size_t	get_philotime(void);
+void	eating(t_philo *philo);
 
 /* Utils */
 void	clean(t_program *prog);

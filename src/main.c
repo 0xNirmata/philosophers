@@ -12,6 +12,8 @@ int	main(int ac, char **av)
 		printf("%sUsages:%s\n%s %s", RED, RESET, av[0], USAGE);
 		return (1);
 	}
+	memset(philos, 200, sizeof(t_philo));
+	memset(forks, 200, sizeof(t_mtx));
 	ret = global_init(&prog, philos, forks, av);
 	if (ret != 0)
 	{

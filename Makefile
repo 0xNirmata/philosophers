@@ -18,7 +18,7 @@ INCDIR = include
 # Source Files
 SRC_INIT	=	init/init.c init/init_utils.c
 SRC_UTILS	=	ft_atoi.c gutils.c
-SRC_ACTIONS	=	actions/utils.c
+SRC_ACTIONS	=	actions/actions.c actions/utils.c
 SRC 		=	main.c $(SRC_UTILS) $(SRC_INIT) $(SRC_ACTIONS)
 OBJ			=	$(SRC:.c=.o)
 SRC			:=	$(addprefix $(SRCDIR)/, $(SRC))
