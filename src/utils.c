@@ -30,6 +30,8 @@ void	clean(t_prog *prog)
 	}
 	smutex(&prog->write_mutex, DESTROY);
 	smutex(&prog->mutexes, DESTROY);
+	free(prog->philos);
+	free(prog->forks);
 }
 
 void	exit_error(char *error)

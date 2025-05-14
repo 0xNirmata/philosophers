@@ -4,6 +4,8 @@
 void	parsing(t_prog *prog, char **av)
 {
 	prog->philo_number = ft_atol(av[1]);
+	if (prog->philo_number < 0 || prog->philo_number > 200)
+		exit_error(RED"Error"RESET": philo number must be between 0 and 200");
 	prog->time_to_die = ft_atol(av[2]) * 1e3;
 	prog->time_to_eat = ft_atol(av[3]) * 1e3;
 	prog->time_to_sleep = ft_atol(av[4]) * 1e3;
