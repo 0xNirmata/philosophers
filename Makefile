@@ -1,14 +1,3 @@
-#---------------------------------------------------------------------------------------------------#
-#																									#
-#	██████╗ ██╗  ██╗██╗██╗      ██████╗ ███████╗ ██████╗ ██████╗ ██╗  ██╗███████╗██████╗ ███████╗	#
-#	██╔══██╗██║  ██║██║██║     ██╔═══██╗██╔════╝██╔═══██╗██╔══██╗██║  ██║██╔════╝██╔══██╗██╔════╝	#
-#	██████╔╝███████║██║██║     ██║   ██║███████╗██║   ██║██████╔╝███████║█████╗  ██████╔╝███████╗	#
-#	██╔═══╝ ██╔══██║██║██║     ██║   ██║╚════██║██║   ██║██╔═══╝ ██╔══██║██╔══╝  ██╔══██╗╚════██║	#
-#	██║     ██║  ██║██║███████╗╚██████╔╝███████║╚██████╔╝██║     ██║  ██║███████╗██║  ██║███████║	#
-#	╚═╝     ╚═╝  ╚═╝╚═╝╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝	#                                                                                     
-#																									#
-#---------------------------------------------------------------------------------------------------#
-
 NAME = philosophers
 
 SRCDIR = src
@@ -16,13 +5,15 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC_INIT	=	init/init.c init/init_utils.c
-SRC_UTILS	=	ft_atoi.c gutils.c
-SRC_ACTIONS	=	actions/actions.c actions/utils.c
-SRC 		=	main.c $(SRC_UTILS) $(SRC_INIT) $(SRC_ACTIONS)
-OBJ			=	$(SRC:.c=.o)
-SRC			:=	$(addprefix $(SRCDIR)/, $(SRC))
-OBJ			:=	$(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
+SRC = 	main.c philosophers.c utils.c \
+		parsing/parsing.c \
+		ft/ft_atol.c ft/ft_usleep.c \
+		init/init.c init/utils.c \
+		dinner/dinner.c dinner/sync_utils.c dinner/utils.c dinner/write_utils.c \
+		dinner/monitoring.c
+OBJ = $(SRC:.c=.o)
+SRC := $(addprefix $(SRCDIR)/, $(SRC))
+OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
 
 # Libraries and Linker Flags
 LDFLAGS = 
@@ -36,7 +27,6 @@ ARFLAGS = rcs
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I$(INCDIR) -g3
 
-# Compilation mode
 VERBOSE ?= 0
 ifeq ($(VERBOSE),1)
   V := 

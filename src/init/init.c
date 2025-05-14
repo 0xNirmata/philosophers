@@ -1,102 +1,58 @@
 #include "philosophers.h"
 
-static int	check_entries(char **entries)
+static void	set_forks(t_philo *philo, t_fork *forks, int ph_pos)
 {
-	int	i;
-	int	j;
+	int	philo_number;
 
-	i = 0;
-	while (entries[++i])
+	philo_number = philo->prog->philo_number;
+	philo->first_fork = &forks[(ph_pos + 1) % philo_number];
+	philo->second_fork = &forks[ph_pos];
+	if ((philo->id % 2) == 0)
 	{
-		j = -1;
-		while (entries[i][++j])
-			if (entries[i][j] < '0' || entries[i][j] > '9')
-				return (1);
+		philo->first_fork = &forks[ph_pos];
+		philo->second_fork = &forks[(ph_pos + 1) % philo_number];
 	}
-	if (ft_atoi(entries[1]) > 200 || ft_atoi(entries[1]) < 1)
-		return (2);
-	i = 1;
-	while (entries[++i])
-	{
-		if (ft_atoi(entries[i]) < 1)
-			return (3);
-	}
-	return (0);
 }
 
-static void	init_main_args(t_philo *philos, char **entries, int i, int nphilo)
+static void	philo_init(t_prog *prog)
 {
-	philos[i].time_to_die = ft_atoi(entries[2]);
-	philos[i].time_to_eat = ft_atoi(entries[3]);
-	philos[i].time_to_sleep = ft_atoi(entries[4]);
-	philos[i].num_of_philos = nphilo;
-	if (entries[5])
-		philos[i].num_times_to_eat = ft_atoi(entries[5]);
-	else
-		philos[i].num_times_to_eat = -1;
-}
-
-static void	init_philos(t_program *prog, t_philo *philos, char **entries)
-{
-	int	i;
-	int	nphilo;
+	int		i;
+	t_philo	*philo;
 
 	i = -1;
-	nphilo = ft_atoi(entries[1]);
-	while (++i < nphilo)
+	while (++i < prog->philo_number)
 	{
-		philos[i].id = i;
-		philos[i].meals_eaten = 0;
-		philos[i].last_meal = 0;
-		init_main_args(philos, entries, i, nphilo);
-		philos[i].start_time = get_philotime();
-		philos[i].dead = &prog->dead_flag;
-		philos[i].write_lock = &prog->write_lock;
-		philos[i].dead_lock = &prog->dead_lock;
-		philos[i].meal_lock = &prog->meal_lock;
+		philo = prog->philos + i;
+		philo->id = i + 1;
+		philo->full = false;
+		philo->last_meal_time = 0;
+		philo->prog = prog;
+		smutex(&philo->mutex, INIT);
+		set_forks(philo, prog->forks, i);
 	}
 }
 
-static int	init_prog(t_program *prog, t_philo *philos)
+void	init(t_prog *prog)
 {
-	prog->dead_flag = 0;
-	if (pthread_mutex_init(&prog->start_flag, NULL))
-		return (4);
-	if (pthread_mutex_init(&prog->dead_lock, NULL))
-		return (4);
-	if (pthread_mutex_init(&prog->meal_lock, NULL))
-		return (4);
-	if (pthread_mutex_init(&prog->write_lock, NULL))
-		return (4);
-	prog->philos = philos;
-	pthread_mutex_lock(&prog->start_flag);
-	return (0);
-}
-
-
-
-int	global_init(t_program *prog, t_philo *philos, \
-	pthread_mutex_t *forks, char **entries)
-{
-	int	ret;
-	int	i;
+	int		i;
 
 	i = -1;
-	ret = check_entries(entries);
-	if (ret != 0)
-		return (ret);
-	ret = init_prog(prog, philos);
-	if (ret != 0)
-		return (ret);
-	init_philos(prog, philos, entries);
-	while (++i < philos[0].num_of_philos)
-	{
-		pthread_mutex_init(&forks[i], NULL);
-	}
-	prog->forks = forks;
-	ret = init_threads(prog);
-	if (ret != 0)
-		return (ret);
-	assign_forks(philos, forks);
-	return (0);
+	prog->threads_ready = false;
+	prog->end_simulation = false;
+	prog->num_threads_running = 0;
+	prog->philos = smalloc(prog->philo_number * sizeof(t_philo));
+	smutex(&prog->mutexes, INIT);
+	smutex(&prog->write_mutex, INIT);
+	prog->forks = smalloc(prog->philo_number * sizeof(t_fork));
+	while (++i < prog->philo_number)
+		(smutex(&prog->forks[i].fork, INIT), prog->forks[i].id = i);
+	philo_init(prog);
 }
+
+/**
+ ** We then init everything, we have to wait every threads before
+ ** starting the dinner, and we keepping in mind the number
+ ** of threads running (to check if wether or not they are all terminated etc)
+ ** we do not need if condition for malloc bc this smalloc function takes cares
+ ** of it all (exiting in the function if malloc fails)
+ */
