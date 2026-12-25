@@ -4,8 +4,6 @@
 
 Une simulation en C du problème du dîner des philosophes, avec un thread par philosophe et un mutex par fourchette.
 
-<!-- TODO(owner): capture d'une exécution dans le terminal, ou schéma des philosophes, des fourchettes et du thread moniteur -->
-
 ## Contexte
 
 C'est un projet du cursus 42. Le programme s'utilise en ligne de commande et affiche chaque changement d'état d'un philosophe avec un horodatage en millisecondes.

@@ -4,8 +4,6 @@ English | [Français](README.fr.md)
 
 A C simulation of the dining philosophers problem, with one thread per philosopher and one mutex per fork.
 
-<!-- TODO(owner): screenshot of a terminal run, or a diagram of the philosophers, forks and monitor thread -->
-
 ## Context
 
 This is a project from the 42 curriculum. It is a command-line program that prints each philosopher's state changes with a timestamp in milliseconds.
